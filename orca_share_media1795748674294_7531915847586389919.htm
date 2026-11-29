@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THULIUM (Tm - 69) - Nguồn Tia X/Gamma ¹⁷⁰Tm &amp; Laser ~2,0 µm</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        tm: {
+                            cyan: '#06b6d4',
+                            teal: '#14b8a6',
+                            aqua: '#2dd4bf',
+                            violet: '#8b5cf6',
+                            amber: '#f59e0b',
+                        }
+                    },
+                    boxShadow: {
+                        'tm-teal': '0 0 28px rgba(20, 184, 166, 0.36), 0 0 56px rgba(6, 182, 212, 0.2)',
+                        'tm-violet': '0 0 28px rgba(139, 92, 246, 0.36), 0 0 56px rgba(245, 158, 11, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học tinh tế trên nền slate-950 */
+        .tm-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(20, 184, 166, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+    </style>
+</head>
+<body class="tm-grid text-slate-200 font-sans antialiased selection:bg-teal-500/30 selection:text-teal-200 overflow-x-hidden">
+
+    <!-- Ánh sáng quang phổ xanh ngọc / cyan-teal đặc trưng của Thulium & sắc tím / hổ phách ánh kim -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-teal-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-violet-600/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-amber-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-teal-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Huy hiệu nguyên tố Tm-69 -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-teal-400 via-cyan-400 to-violet-500 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-tm-teal group-hover:scale-105 transition-transform">
+                        69 Tm
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            THULIUM
+                        </span>
+                        <span class="text-[10px] font-mono text-teal-400 tracking-widest mt-0.5">
+                            ¹⁶⁹TM • ¹⁷⁰TM (128,6d) • ~2,0 µM
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng mượt mà -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-teal-400 transition-colors">Tổng quan</a>
+                    <a href="#atom-model" class="hover:text-cyan-400 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#properties-spectrum" class="hover:text-violet-400 transition-colors">Tính chất &amp; Phổ</a>
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-teal-500/15 border border-teal-400/40 text-teal-200 hover:bg-teal-500/25 hover:shadow-tm-teal transition-all flex items-center gap-1.5">
+                        <i data-lucide="microscope" class="w-4 h-4 text-teal-400"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#applications-quiz" class="hover:text-amber-400 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#lab" class="px-3 py-1.5 rounded-lg bg-teal-500/15 border border-teal-400/40 text-teal-200 text-xs font-mono">
+                        Lab ¹⁷⁰Tm / 2µm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ TUẦN HOÀN TƯƠNG TÁC Tm-69 -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Nội dung giới thiệu & các thông số nguyên tố -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/85 backdrop-blur-md border border-teal-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                        <span class="text-teal-300">NHÓM LANTHANIDE • Z = 69</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-cyan-300">NGUỒN BỨC XẠ ¹⁷⁰TM (TIA X/GAMMA DI ĐỘNG)</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-violet-300">LASER &amp; QUANG HỌC Tm³⁺ (~2,0 µM)</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-teal-300 via-cyan-200 to-violet-400">
+                            THULIUM (Tm - 69)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Nguồn Bức Xạ ¹⁷⁰Tm Di Động &amp; Laser Quang Học Tm³⁺ ~2,0 µm
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Thulium (<span class="font-mono text-teal-300 font-semibold">[Xe] 4f¹³ 6s²</span>) thuộc nhóm <strong class="text-teal-300">Lanthanide</strong> với nguyên tử khối <span class="font-mono text-cyan-300 font-semibold">~168,93 u</span>, phân lớp 4f có 13 electron (chỉ thiếu 1 electron để hoàn tất 4f¹⁴) và đồng vị tự nhiên duy nhất <span class="font-mono text-amber-300 font-semibold">¹⁶⁹Tm (100%)</span>. Khi kích hoạt tạo <span class="font-mono text-teal-300 font-semibold">¹⁷⁰Tm</span> (chu kỳ bán rã <span class="font-mono text-amber-300">≈ 128,6 ngày</span>), nó làm nguồn tia X/gamma di động gọn nhẹ, còn ion <span class="font-mono text-violet-300 font-semibold">Tm³⁺</span> phát xạ laser mạnh quanh <span class="font-mono text-cyan-300 font-semibold">~2,0 µm</span>.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-teal-400 via-cyan-400 to-violet-500 text-slate-950 font-bold text-sm sm:text-base shadow-tm-teal hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="microscope" class="w-4 h-4"></i> Mở Phòng Thí Nghiệm (¹⁷⁰Tm &amp; ~2,0 µm)
+                        </a>
+                        <a href="#atom-model" class="px-6 py-3.5 rounded-xl bg-slate-900/85 backdrop-blur-md border border-violet-400/40 hover:border-violet-400 text-violet-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-violet-400"></i> Mô Hình Nguyên Tử ¹⁶⁹Tm
+                        </a>
+                    </div>
+
+                    <!-- Bảng thông số chuẩn của Thulium -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4">
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-teal-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nguyên tử khối</div>
+                            <div class="text-sm sm:text-base font-mono font-extrabold text-teal-300 mt-1">~168,93 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Lanthanide • Z = 69</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-teal-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình e⁻</div>
+                            <div class="text-xs sm:text-sm font-mono font-bold text-white mt-1.5">[Xe] 4f¹³ 6s²</div>
+                            <div class="text-[10px] text-amber-300 mt-0.5">2,8,18,31,8,2</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-cyan-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-cyan-300 mt-1">~9,32 g/cm³</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Kim loại bạc xám</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm nóng chảy</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-amber-300 mt-1">~1.545 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">1.818 K</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-violet-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm sôi</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-violet-300 mt-1">~1.950 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">2.223 K</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-teal-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị tự nhiên</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-white mt-1">¹⁶⁹Tm</div>
+                            <div class="text-[10px] text-teal-300 mt-0.5">Duy nhất (100%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ nguyên tố Tm-69 tương tác (Nhấp để chuyển đổi trực tiếp giữa 2 chế độ) -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="tmPeriodicCard" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa chế độ Nguồn bức xạ ¹⁷⁰Tm (Tia X/Gamma di động) và Laser & Quang học Tm³⁺ (~2,0 µm)"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-teal-400/65 shadow-tm-teal transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="cardAtomicNum" class="font-mono text-4xl font-extrabold text-teal-300 transition-colors">69</span>
+                            <div class="text-right">
+                                <span id="cardModeTag" class="inline-block px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-200 font-mono text-xs border border-teal-400/40 transition-all">
+                                    Nguồn bức xạ ¹⁷⁰Tm (Tia X/Gamma di động)
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 18, 31, 8, 2</div>
+                            </div>
+                        </div>
+
+                        <div class="my-7 text-center">
+                            <div id="cardSymbolTm" class="font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-teal-200 to-cyan-400 drop-shadow-[0_0_20px_rgba(20,184,166,0.65)] transition-all duration-500">
+                                Tm
+                            </div>
+                            <div class="text-xl font-display font-bold tracking-widest text-white uppercase mt-2">
+                                Thulium
+                            </div>
+                            <div id="cardModeDesc" class="text-xs font-mono text-teal-300 mt-1.5">
+                                Đồng vị ¹⁷⁰Tm • T½ ≈ 128,6 ngày • NDT &amp; X/Gamma di động
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Nguyên tử khối</span>
+                                <span class="text-white font-bold text-sm">~168,93 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Chế độ hiển thị</span>
+                                <span id="cardModeMeta" class="text-amber-300 font-bold text-sm">¹⁷⁰Tm • X/Gamma</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-teal-400"></i> Nhấp thẻ để đổi Nguồn ¹⁷⁰Tm / Laser Tm³⁺ ~2,0 µm
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. MÔ HÌNH NGUYÊN TỬ ¹⁶⁹Tm (HTML5 CANVAS) -->
+        <section id="atom-model" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-teal-400 to-violet-500 shadow-tm-teal"></span>
+                        Mô Hình Nguyên Tử Thulium-169 (¹⁶⁹Tm) Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị tự nhiên duy nhất <span class="text-teal-300 font-mono">¹⁶⁹Tm</span> gồm <span class="text-teal-400 font-mono">69 proton</span> và <span class="text-slate-200 font-mono">100 neutron</span> dao động nhẹ tại tâm, bao quanh bởi <span class="text-cyan-300 font-mono">69 electron</span> quay trên 6 lớp vỏ (<span class="font-mono text-white">2, 8, 18, 31, 8, 2</span>), làm nổi bật phân lớp <span class="font-mono text-amber-300">4f¹³</span>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 bg-slate-900/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-400 inline-block"></span> Proton (69)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (100)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block shadow-[0_0_8px_#22d3ee]"></span> Electron (69 • 13 e⁻ 4f¹³)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Tm-169 -->
+                <div class="lg:col-span-8 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[400px] sm:min-h-[500px]" id="atom-canvas-wrapper">
+                    <canvas id="tmAtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-teal-300">¹⁶⁹Tm (69p + 100n)</span></div>
+                        <div id="tmPhotonHud" class="text-amber-300">XUNG BỨC XẠ / PHOTON 4f¹³: ĐANG BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bảng phân bố electron chi tiết từng lớp vỏ -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-display font-bold text-white text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-teal-400"></i> Điều Khiển Nguyên Tử
+                            </h3>
+                            <button type="button" id="tmPlayPauseBtn"
+                                class="px-3 py-1.5 rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-200 font-mono text-xs font-bold hover:bg-teal-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                <i id="tmPlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                <span id="tmPlayPauseText">Tạm dừng</span>
+                            </button>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label for="tmSpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="tmSpeedValue" class="font-mono text-teal-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="tmSpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-teal-400">
+                        </div>
+
+                        <!-- Bật/tắt đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hiển thị đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">6 lớp vỏ K → P</div>
+                            </div>
+                            <button type="button" id="toggleTmOrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-teal-400 transition-colors duration-200">
+                                <span id="toggleTmOrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt xung bức xạ/photon -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-amber-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Xung bức xạ / photon 4f¹³</div>
+                                <div class="text-[11px] text-slate-400">Phát xạ lượng tử &amp; phân lớp 4f¹³</div>
+                            </div>
+                            <button type="button" id="toggleTmPhotonBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-400 transition-colors duration-200">
+                                <span id="toggleTmPhotonKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển đổi góc nhìn 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Chuyển đổi góc nhìn 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Mặt phẳng hoặc góc nghiêng 3D</div>
+                            </div>
+                            <button type="button" id="toggleTm3DBtn"
+                                class="px-3 py-1 rounded-lg bg-violet-500/20 border border-violet-400/40 text-violet-200 font-mono text-xs font-bold hover:bg-violet-500/30 transition-all cursor-pointer">
+                                Góc nhìn: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng phân bố electron chi tiết từng lớp vỏ (2, 8, 18, 31, 8, 2) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Phân bố electron từng lớp</span>
+                            <span class="text-amber-300 font-bold">4f¹³ • Tổng 69 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-6 gap-1.5 text-center font-mono">
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">K (n=1)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">L (n=2)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">M (n=3)</div>
+                                <div class="text-xs font-bold text-white">18</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-amber-950/70 border border-amber-400/50">
+                                <div class="text-[10px] text-amber-300">N (4f¹³)</div>
+                                <div class="text-xs font-bold text-amber-200">31</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">O (n=5)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">P (n=6)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </div>
+                        </div>
+                        <div class="text-[11px] text-slate-400 font-sans pt-0.5">
+                            Lớp N (n=4) gồm <span class="font-mono text-slate-200">2s² 2p⁶ 3d¹⁰ 4f¹³</span> = 31 electron, trong đó phân lớp <span class="font-mono text-amber-300">4f¹³</span> giữ 13 electron.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ, TÍNH CHẤT, SO SÁNH TRẠNG THÁI & BIỂU ĐỒ PHỔ TƯƠNG TÁC -->
+        <section id="properties-spectrum" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Câu chuyện khám phá 1879 bởi Per Teodor Cleve tại Uppsala -->
+                <div class="lg:col-span-6 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 hover:border-teal-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Khám Phá Năm 1879 Tại Uppsala</h2>
+                                <p class="text-xs font-mono text-slate-400">Per Teodor Cleve • Lấy tên theo vùng đất huyền thoại "Thule"</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Năm <strong class="text-white">1879</strong>, nhà hóa học người Thụy Điển <strong class="text-teal-300">Per Teodor Cleve</strong> tại <strong class="text-cyan-300">Uppsala</strong> đã tiến hành phân đoạn các tạp chất oxit đất hiếm còn sót lại sau khi tách erbia và nhận diện ra hai nguyên tố mới là <strong class="text-white">Holmium</strong> và <strong class="text-teal-300">Thulium</strong>.
+                            </p>
+                            <p>
+                                Cleve đặt tên nguyên tố này là <strong class="text-white">Thulium</strong> theo <span class="font-mono text-amber-300">"Thule"</span> — vùng đất huyền thoại ở cực Bắc xa xôi trong cổ sử phương Tây, phản ánh truyền thống nghiên cứu đất hiếm gắn liền với phương Bắc của Thụy Điển.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-teal-950/35 border border-teal-400/25 text-xs text-teal-200 flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 flex-shrink-0"></i>
+                        <span><strong>Đặc trưng cấu trúc 4f¹³:</strong> Chỉ còn thiếu 1 electron để hoàn tất 4f¹⁴, Thulium có các mức chuyển dời 4f được che chắn tốt và tính chất quang phổ rất đặc trưng.</span>
+                    </div>
+                </div>
+
+                <!-- Bảng thông số vật lý & hóa học gọn gàng -->
+                <div class="lg:col-span-6 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 hover:border-violet-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-400">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Thông Số Vật Lý &amp; Hóa Học</h2>
+                                <p class="text-xs font-mono text-slate-400">Nhóm Lanthanide • Một trong các nguyên tố hiếm nhất trong nhóm</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Nguyên tử khối &amp; Đồng vị</span>
+                                <span class="font-mono font-bold text-teal-300">~168,93 u • ¹⁶⁹Tm (100%)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-amber-300">[Xe] 4f¹³ 6s²</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng</span>
+                                <span class="font-mono font-bold text-cyan-300">~9,32 g/cm³</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Điểm nóng chảy / Điểm sôi</span>
+                                <span class="font-mono font-bold text-violet-300">~1.545 °C / ~1.950 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Trạng thái oxi hóa</span>
+                                <span class="font-semibold text-slate-200 text-right">Chủ yếu +3 (Tm³⁺, 4f¹²); có trạng thái +2 (Tm²⁺, 4f¹³) đặc biệt</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Số hiệu nguyên tử: Z = 69</span>
+                        <span class="text-cyan-300">Vùng laser Tm³⁺: ~1900–2050 nm (~2,0 µm)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bộ chuyển đổi so sánh Tm³⁺ (4f¹²), Tm²⁺ (4f¹³) & Kim loại Tm (4f¹³ 6s²) + Biểu đồ phổ tương tác -->
+            <div class="rounded-3xl bg-slate-900/85 backdrop-blur-xl border border-teal-500/30 p-6 sm:p-8 shadow-tm-teal space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-teal-400">So sánh trạng thái &amp; quang phổ hồng ngoại</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Trạng Thái Tm³⁺ (4f¹²), Tm²⁺ (4f¹³), Kim Loại Tm (4f¹³ 6s²) &amp; Phổ ~2,0 µm
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnOxTm3"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-teal-400 text-slate-950 shadow-tm-teal transition-all cursor-pointer">
+                            Tm³⁺ (4f¹²)
+                        </button>
+                        <button type="button" id="btnOxTm2"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Tm²⁺ (4f¹³)
+                        </button>
+                        <button type="button" id="btnOxTmMetal"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer">
+                            Kim loại Tm (4f¹³ 6s²)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột mô tả trạng thái -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="oxBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/40 text-teal-300 font-mono text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span id="oxBadgeText">Cấu hình 4f¹² • Trạng thái bền vững &amp; phát xạ laser ~2,0 µm</span>
+                        </div>
+
+                        <h4 id="oxTitle" class="font-display text-xl font-bold text-white">
+                            Ion Thulium(III) — Tm³⁺ (4f¹²)
+                        </h4>
+
+                        <p id="oxDesc" class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-teal-300">Tm³⁺ (4f¹²)</strong> là trạng thái oxi hóa đặc trưng và bền nhất của Thulium trong hợp chất, tinh thể rắn và sợi quang. Khi được bơm quang học, ion Tm³⁺ phát xạ mạnh trong vùng <strong class="text-cyan-300">~1900–2050 nm (~2,0 µm)</strong>.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Đặc điểm quang phổ &amp; hóa học:</div>
+                            <div id="oxHighlight" class="text-cyan-300 font-bold text-sm">Ổn định cao • Phát xạ mạnh quanh ~1900–2050 nm (~2,0 µm)</div>
+                            <div id="oxNote" class="text-slate-400 font-sans pt-1">
+                                Các chuyển dời nội 4f được bảo vệ bởi lớp vỏ ngoài nên tạo ra các dải phát xạ hồng ngoại trung ổn định.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ phổ tương tác trên Canvas quanh vùng ~1900–2050 nm (~2,0 µm) -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">BIỂU ĐỒ PHỔ TƯƠNG TÁC VÙNG ~1900–2050 nm (~2,0 µm)</div>
+                                <div id="tmSpecHoverReadout" class="text-[11px] font-mono text-teal-300 mt-0.5">
+                                    Di chuột qua biểu đồ để xem bước sóng (nm / µm) và cường độ phổ chi tiết
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-500/15 border border-teal-400/35 text-teal-200 font-mono text-[11px] self-start sm:self-auto">
+                                ~1900 – 2050 nm
+                            </span>
+                        </div>
+                        <canvas id="tmSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span class="text-teal-300 font-bold">● Vùng trọng tâm ~1900–2050 nm (~2,0 µm)</span>
+                            <span class="text-amber-300">● Di chuột (hover) để xem thông tin chi tiết</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM TƯƠNG TÁC (CHẾ ĐỘ A: ¹⁷⁰Tm | CHẾ ĐỘ B: LASER Tm³⁺ ~2,0 µm) -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-teal-950/35 backdrop-blur-xl border border-teal-500/35 p-6 sm:p-10 shadow-tm-teal">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-950/90 border border-teal-400/40 text-teal-300 text-xs font-mono mb-2.5">
+                            <i data-lucide="microscope" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM TƯƠNG TÁC THULIUM
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                            Mô Phỏng Phân Rã &amp; Nguồn ¹⁷⁰Tm (128,6d) Và Laser Tm³⁺ (~2,0 µm)
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chọn <strong class="text-teal-300">Chế độ A: Phân rã &amp; nguồn ¹⁷⁰Tm (T½ ≈ 128,6 ngày)</strong> để điều chỉnh thời gian/hoạt độ và quan sát tỉ lệ phân rã / bức xạ, hoặc <strong class="text-cyan-300">Chế độ B: Laser rắn/sợi pha Tm³⁺ (~2,0 µm)</strong> để chỉnh công suất bơm / tần số lặp và quan sát cường độ phát xạ / hấp thụ nước mô.
+                        </p>
+                    </div>
+
+                    <!-- Nút chuyển đổi Chế độ A / Chế độ B -->
+                    <div class="inline-flex rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnLabModeA"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-teal-400 text-slate-950 shadow-tm-teal transition-all cursor-pointer">
+                            Chế độ A: Nguồn ¹⁷⁰Tm (128,6d)
+                        </button>
+                        <button type="button" id="btnLabModeB"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ B: Laser Tm³⁺ (~2,0 µm)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột thanh trượt điều khiển & chỉ số -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ A: Phân rã & nguồn ¹⁷⁰Tm (T½ ≈ 128,6 ngày) -->
+                        <div id="modeAPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-teal-500/30 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="decayDaysSlider" class="text-sm font-semibold text-white">Thời gian trôi qua (ngày):</label>
+                                    <span id="decayDaysValue" class="text-2xl font-mono font-extrabold text-teal-400">64 ngày</span>
+                                </div>
+                                <input type="range" id="decayDaysSlider" min="0" max="385.8" step="1" value="64"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-teal-400 via-cyan-400 to-slate-600 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>0 d</span>
+                                    <span class="text-amber-300">128,6 d (1 T½)</span>
+                                    <span>385,8 d (3 T½)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="initActivitySlider" class="text-sm font-semibold text-white">Hoạt độ ban đầu (GBq):</label>
+                                    <span id="initActivityValue" class="text-2xl font-mono font-extrabold text-violet-400">200 GBq</span>
+                                </div>
+                                <input type="range" id="initActivitySlider" min="20" max="500" step="10" value="200"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-violet-500/60 to-amber-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>20 GBq</span>
+                                    <span>260 GBq</span>
+                                    <span>500 GBq</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-teal-950/30 border border-teal-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Tỉ lệ ¹⁷⁰Tm còn lại / đã phân rã:</span>
+                                    <span id="tm170RatioText" class="text-teal-300 font-bold">70,8% / 29,2%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Hoạt độ &amp; thông lượng bức xạ:</span>
+                                    <span id="tm170ActivityText" class="text-amber-300 font-bold">141,7 GBq (70,8%)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ B: Laser rắn/sợi pha Tm³⁺ (~2,0 µm) -->
+                        <div id="modeBPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-cyan-500/35 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="tmPumpSlider" class="text-sm font-semibold text-white">Công suất bơm quang học (%):</label>
+                                    <span id="tmPumpValue" class="text-2xl font-mono font-extrabold text-cyan-400">75%</span>
+                                </div>
+                                <input type="range" id="tmPumpSlider" min="0" max="100" step="1" value="75"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-cyan-500/60 to-teal-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>0%</span>
+                                    <span>50%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="repRateSlider" class="text-sm font-semibold text-white">Tần số lặp xung (kHz):</label>
+                                    <span id="repRateValue" class="text-2xl font-mono font-extrabold text-teal-400">25 kHz</span>
+                                </div>
+                                <input type="range" id="repRateSlider" min="5" max="100" step="5" value="25"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-teal-500/60 to-amber-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>5 kHz</span>
+                                    <span>50 kHz</span>
+                                    <span>100 kHz</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-cyan-950/30 border border-cyan-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Cường độ phát xạ ~2,0 µm:</span>
+                                    <span id="tmLaserOutText" class="text-cyan-300 font-bold">76%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Hấp thụ nước mô &amp; độ xuyên:</span>
+                                    <span id="tmWaterAbsText" class="text-teal-300 font-bold">Cao (~0,24 mm)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ giải thích của chế độ đang chọn -->
+                        <div id="tmLabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-teal-300">Phân rã &amp; nguồn ¹⁷⁰Tm (T½ ≈ 128,6 ngày):</strong> Đồng vị phóng xạ ¹⁷⁰Tm phân rã theo quy luật hàm mũ với chu kỳ bán rã khoảng 128,6 ngày, cung cấp nguồn bức xạ X/gamma nhỏ gọn cho kiểm tra công nghiệp di động và chụp ảnh bức xạ.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng thí nghiệm -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[380px] sm:min-h-[430px]" id="tm-lab-canvas-wrapper">
+                            <canvas id="tmLabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="tmLabLeftBadge" class="text-teal-300">CHẾ ĐỘ A: PHÂN RÃ &amp; NGUỒN ¹⁷⁰Tm (T½ ≈ 128,6 NGÀY)</span>
+                                <span id="tmLabRightBadge" class="text-amber-300">TỈ LỆ PHÂN RÃ &amp; BỨC XẠ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 4 NHÓM ỨNG DỤNG TIÊU BIỂU & BÀI TRẮC NGHIỆM NHANH -->
+        <section id="applications-quiz" class="scroll-mt-20 space-y-16">
+            <!-- 4 nhóm ứng dụng tiêu biểu -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-teal-400 to-amber-400 shadow-tm-teal"></span>
+                        4 Nhóm Ứng Dụng Tiêu Biểu Của Thulium
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Khám phá các lĩnh vực ứng dụng nổi bật của laser Tm³⁺ ~2,0 µm, nguồn bức xạ ¹⁷⁰Tm di động, cảm biến quang phổ và đồng vị hiếm.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-teal-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400 mb-5">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Laser Y Tế &amp; Phẫu Thuật Mô Mềm (~2,0 µm)</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Laser <span class="font-mono text-teal-300">Tm:YAG</span> và laser sợi quang pha Thulium phát bước sóng <span class="font-mono text-cyan-300">~2,0 µm</span> được hấp thụ mạnh bởi nước trong mô sinh học, hỗ trợ cắt mô, tán sỏi và cầm máu chính xác với độ xuyên thấu nông.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-cyan-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5">
+                            <i data-lucide="scan-line" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Nguồn Bức Xạ ¹⁷⁰Tm Di Động &amp; Kiểm Tra Công Nghiệp</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Đồng vị <span class="font-mono text-cyan-300">¹⁷⁰Tm</span> (chu kỳ bán rã <span class="font-mono text-amber-300">≈ 128,6 ngày</span>) tạo ra nguồn bức xạ di động nhỏ gọn cho kiểm tra không phá hủy (NDT) và chụp ảnh bức xạ trong công nghiệp.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-violet-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-400 mb-5">
+                            <i data-lucide="radio" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Cảm Biến Quang Học &amp; Quang Phổ Hồng Ngoại Trung/Gần</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Hệ thống laser và bộ khuếch đại pha <span class="font-mono text-violet-300">Tm³⁺</span> quanh ~2,0 µm phục vụ lidar khí quyển, cảm biến phân tích khí, quang phổ hấp thụ phân tử và gia công vật liệu nhạy nhiệt.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-amber-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                            <i data-lucide="atom" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Nghiên Cứu Vật Liệu &amp; Đồng Vị Hiếm</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Từ đồng vị <span class="font-mono text-amber-300">¹⁶⁹Tm</span> (100% tự nhiên) và <span class="font-mono text-teal-300">¹⁷⁰Tm</span> đến các tinh thể nền và thủy tinh pha Thulium, nguyên tố hỗ trợ nghiên cứu quang phổ lượng tử và vật liệu chức năng.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm nhanh 3 câu hỏi có chấm điểm trực tiếp và giải thích rõ ràng -->
+            <div class="rounded-3xl bg-slate-900/85 backdrop-blur-xl border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-teal-400 uppercase tracking-wider">Trắc nghiệm nhanh</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Kiểm Tra Nhanh Kiến Thức Về Thulium (Tm - 69)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="tmQuizScore" class="text-teal-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetTmQuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="tmQuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-teal-400 to-violet-500 animate-pulse"></span>
+                <span>THULIUM (Z = 69 • ¹⁶⁹Tm) • NGUỒN BỨC XẠ ¹⁷⁰Tm &amp; LASER Tm³⁺ ~2,0 µm</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Nguyên tử khối: ~168,93 u • Cấu hình: [Xe] 4f¹³ 6s² • Khám phá: 1879 (Uppsala)
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. THẺ NGUYÊN TỐ Tm-69 TƯƠNG TÁC (Nguồn bức xạ ¹⁷⁰Tm vs Laser Tm³⁺ ~2,0 µm)
+            // =========================================================================
+            const tmPeriodicCard = document.getElementById('tmPeriodicCard');
+            const cardAtomicNum = document.getElementById('cardAtomicNum');
+            const cardModeTag = document.getElementById('cardModeTag');
+            const cardSymbolTm = document.getElementById('cardSymbolTm');
+            const cardModeDesc = document.getElementById('cardModeDesc');
+            const cardModeMeta = document.getElementById('cardModeMeta');
+            let isTm170Mode = true;
+
+            function toggleTmCardMode() {
+                isTm170Mode = !isTm170Mode;
+                if (isTm170Mode) {
+                    tmPeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-teal-400/65 shadow-tm-teal transition-all duration-500 hover:scale-[1.02]';
+                    cardAtomicNum.className = 'font-mono text-4xl font-extrabold text-teal-300 transition-colors';
+                    cardModeTag.className = 'inline-block px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-200 font-mono text-xs border border-teal-400/40 transition-all';
+                    cardModeTag.textContent = 'Nguồn bức xạ ¹⁷⁰Tm (Tia X/Gamma di động)';
+                    cardSymbolTm.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-teal-200 to-cyan-400 drop-shadow-[0_0_20px_rgba(20,184,166,0.65)] transition-all duration-500';
+                    cardModeDesc.className = 'text-xs font-mono text-teal-300 mt-1.5';
+                    cardModeDesc.textContent = 'Đồng vị ¹⁷⁰Tm • T½ ≈ 128,6 ngày • NDT & X/Gamma di động';
+                    cardModeMeta.className = 'text-amber-300 font-bold text-sm';
+                    cardModeMeta.textContent = '¹⁷⁰Tm • X/Gamma';
+                } else {
+                    tmPeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-violet-400/65 shadow-tm-violet transition-all duration-500 hover:scale-[1.02]';
+                    cardAtomicNum.className = 'font-mono text-4xl font-extrabold text-violet-300 transition-colors';
+                    cardModeTag.className = 'inline-block px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 font-mono text-xs border border-violet-400/40 transition-all';
+                    cardModeTag.textContent = 'Laser & Quang học Tm³⁺ (~2,0 µm)';
+                    cardSymbolTm.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-200 to-violet-400 drop-shadow-[0_0_20px_rgba(139,92,246,0.6)] transition-all duration-500';
+                    cardModeDesc.className = 'text-xs font-mono text-violet-300 mt-1.5';
+                    cardModeDesc.textContent = 'Tm:YAG & Sợi quang ~2,0 µm • Hấp thụ nước mô mạnh';
+                    cardModeMeta.className = 'text-cyan-300 font-bold text-sm';
+                    cardModeMeta.textContent = 'Tm³⁺ • ~2,0 µm';
+                }
+            }
+
+            tmPeriodicCard.addEventListener('click', toggleTmCardMode);
+            tmPeriodicCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleTmCardMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ ¹⁶⁹Tm (69p + 100n, 6 LỚP VỎ 2, 8, 18, 31, 8, 2)
+            // =========================================================================
+            const atomCanvas = document.getElementById('tmAtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+            const tmPlayPauseBtn = document.getElementById('tmPlayPauseBtn');
+            const tmPlayPauseIcon = document.getElementById('tmPlayPauseIcon');
+            const tmPlayPauseText = document.getElementById('tmPlayPauseText');
+            const tmSpeedSlider = document.getElementById('tmSpeedSlider');
+            const tmSpeedValue = document.getElementById('tmSpeedValue');
+            const toggleTmOrbitsBtn = document.getElementById('toggleTmOrbitsBtn');
+            const toggleTmOrbitsKnob = document.getElementById('toggleTmOrbitsKnob');
+            const toggleTmPhotonBtn = document.getElementById('toggleTmPhotonBtn');
+            const toggleTmPhotonKnob = document.getElementById('toggleTmPhotonKnob');
+            const toggleTm3DBtn = document.getElementById('toggleTm3DBtn');
+            const tmPhotonHud = document.getElementById('tmPhotonHud');
+
+            let tmAtomPlaying = true;
+            let tmSpeed = 1.0;
+            let showTmOrbits = true;
+            let showTmPhotons = true;
+            let tmIs3D = true;
+            let lastTmAtomTs = 0;
+            let tmSimTime = 0;
+
+            // Phân bố electron Thulium (Z = 69): [2, 8, 18, 31, 8, 2] = 69
+            const tmShells = [
+                { name: 'K', count: 2,  radiusRatio: 0.16, speed: 2.35, tiltY: 0.44, angle: 0.20 },
+                { name: 'L', count: 8,  radiusRatio: 0.28, speed: 1.85, tiltY: 0.44, angle: -0.34 },
+                { name: 'M', count: 18, radiusRatio: 0.42, speed: 1.40, tiltY: 0.44, angle: 0.46 },
+                { name: 'N', count: 31, radiusRatio: 0.58, speed: 1.05, tiltY: 0.44, angle: -0.16 }, // Làm nổi bật phân lớp 4f13
+                { name: 'O', count: 8,  radiusRatio: 0.74, speed: 0.82, tiltY: 0.44, angle: 0.30 },
+                { name: 'P', count: 2,  radiusRatio: 0.89, speed: 0.62, tiltY: 0.44, angle: -0.44 }
+            ];
+
+            // Hạt nhân Tm-169: 69 proton + 100 neutron = 169 nucleon
+            const tmNucleons = [];
+            const totalTmNucleons = 169;
+            for (let i = 0; i < totalTmNucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalTmNucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalTmNucleons);
+                tmNucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 69,
+                    phase: i * 0.63
+                });
+            }
+            for (let i = tmNucleons.length - 1; i > 0; i--) {
+                const j = (i * 69 + 13) % (i + 1);
+                const tmp = tmNucleons[i].isProton;
+                tmNucleons[i].isProton = tmNucleons[j].isProton;
+                tmNucleons[j].isProton = tmp;
+            }
+
+            const tmPhotonPulses = [];
+
+            function resizeTmAtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeTmAtomCanvas);
+            resizeTmAtomCanvas();
+
+            tmPlayPauseBtn.addEventListener('click', () => {
+                tmAtomPlaying = !tmAtomPlaying;
+                tmPlayPauseIcon.setAttribute('data-lucide', tmAtomPlaying ? 'pause' : 'play');
+                tmPlayPauseText.textContent = tmAtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            tmSpeedSlider.addEventListener('input', (e) => {
+                tmSpeed = parseFloat(e.target.value);
+                tmSpeedValue.textContent = tmSpeed.toFixed(1) + 'x';
+            });
+
+            toggleTmOrbitsBtn.addEventListener('click', () => {
+                showTmOrbits = !showTmOrbits;
+                toggleTmOrbitsBtn.setAttribute('aria-pressed', showTmOrbits);
+                toggleTmOrbitsBtn.classList.toggle('bg-teal-400', showTmOrbits);
+                toggleTmOrbitsBtn.classList.toggle('bg-slate-700', !showTmOrbits);
+                toggleTmOrbitsKnob.classList.toggle('translate-x-5', showTmOrbits);
+                toggleTmOrbitsKnob.classList.toggle('translate-x-0', !showTmOrbits);
+            });
+
+            toggleTmPhotonBtn.addEventListener('click', () => {
+                showTmPhotons = !showTmPhotons;
+                toggleTmPhotonBtn.setAttribute('aria-pressed', showTmPhotons);
+                toggleTmPhotonBtn.classList.toggle('bg-amber-400', showTmPhotons);
+                toggleTmPhotonBtn.classList.toggle('bg-slate-700', !showTmPhotons);
+                toggleTmPhotonKnob.classList.toggle('translate-x-5', showTmPhotons);
+                toggleTmPhotonKnob.classList.toggle('translate-x-0', !showTmPhotons);
+                tmPhotonHud.textContent = showTmPhotons
+                    ? 'XUNG BỨC XẠ / PHOTON 4f¹³: ĐANG BẬT'
+                    : 'XUNG BỨC XẠ / PHOTON 4f¹³: ĐÃ TẮT';
+                tmPhotonHud.className = showTmPhotons ? 'text-amber-300' : 'text-slate-500';
+            });
+
+            toggleTm3DBtn.addEventListener('click', () => {
+                tmIs3D = !tmIs3D;
+                toggleTm3DBtn.textContent = tmIs3D ? 'Góc nhìn: 3D' : 'Góc nhìn: 2D';
+            });
+
+            function renderTmAtom(timestamp) {
+                if (!lastTmAtomTs) lastTmAtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastTmAtomTs) / 1000);
+                lastTmAtomTs = timestamp;
+                if (tmAtomPlaying) {
+                    tmSimTime += dt * tmSpeed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.46;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                // Hào quang phân lớp 4f13 & xung bức xạ/photon
+                if (showTmPhotons) {
+                    const pulse = 0.86 + 0.14 * Math.sin(timestamp * 0.003);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.96);
+                    aura.addColorStop(0, `rgba(20, 184, 166, ${0.20 * pulse})`);
+                    aura.addColorStop(0.55, `rgba(245, 158, 11, ${0.12 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (tmAtomPlaying && Math.random() < 0.085 * Math.min(2, tmSpeed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        tmPhotonPulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.56,
+                            y: cy + Math.sin(ang) * maxR * 0.56 * (tmIs3D ? 0.46 : 1),
+                            vx: Math.cos(ang) * 135,
+                            vy: Math.sin(ang) * 135,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isAmber: Math.random() > 0.4
+                        });
+                    }
+                }
+
+                for (let i = tmPhotonPulses.length - 1; i >= 0; i--) {
+                    const p = tmPhotonPulses[i];
+                    if (tmAtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.92;
+                        p.phase += dt * 24;
+                    }
+                    if (p.life <= 0) {
+                        tmPhotonPulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isAmber
+                        ? `rgba(251, 191, 36, ${p.life})`
+                        : `rgba(45, 212, 191, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isAmber ? '#fbbf24' : '#2dd4bf';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                tmShells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = tmIs3D ? shell.tiltY : 1.0;
+                    const rot = tmIs3D ? shell.angle : 0;
+
+                    if (showTmOrbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        aCtx.strokeStyle = sIdx === 3
+                            ? 'rgba(245, 158, 11, 0.40)'
+                            : 'rgba(148, 163, 184, 0.16)';
+                        aCtx.lineWidth = sIdx === 3 ? 1.5 : 1;
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + tmSimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = tmIs3D ? Math.sin(theta) * r : 4;
+
+                        // Làm nổi bật 13 electron thuộc phân lớp 4f13 trên lớp N
+                        const is4f13 = sIdx === 3 && e < 13;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is4f13
+                        });
+                    }
+                });
+
+                // Hạt nhân Tm-169 dao động nhẹ tại tâm
+                const vibAmp = tmAtomPlaying ? 1.15 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(16, maxR * 0.095)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(20, 184, 166, 0.55)');
+                        nGlow.addColorStop(0.55, 'rgba(139, 92, 246, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = tmSimTime * 0.52;
+                        const sortedNuc = tmNucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.1, item.radius * 0.21);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#2dd4bf' : '#0f766e';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = tmIs3D ? (1 + (item.z / maxR) * 0.22) : 1;
+                        const eRad = Math.max(2.2, (item.is4f13 && showTmPhotons ? 3.7 : 2.9) * scale);
+
+                        if (item.is4f13 && showTmPhotons) {
+                            aCtx.shadowBlur = 12;
+                            aCtx.shadowColor = '#fbbf24';
+                            aCtx.fillStyle = '#fde68a';
+                        } else {
+                            aCtx.shadowBlur = 6;
+                            aCtx.shadowColor = '#22d3ee';
+                            aCtx.fillStyle = '#67e8f9';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderTmAtom);
+            }
+            requestAnimationFrame(renderTmAtom);
+
+
+            // =========================================================================
+            // 3. SO SÁNH Tm³⁺ (4f¹²), Tm²⁺ (4f¹³) & KIM LOẠI Tm (4f¹³ 6s²) + BIỂU ĐỒ PHỔ
+            // =========================================================================
+            const btnOxTm3 = document.getElementById('btnOxTm3');
+            const btnOxTm2 = document.getElementById('btnOxTm2');
+            const btnOxTmMetal = document.getElementById('btnOxTmMetal');
+            const oxBadgeText = document.getElementById('oxBadgeText');
+            const oxTitle = document.getElementById('oxTitle');
+            const oxDesc = document.getElementById('oxDesc');
+            const oxHighlight = document.getElementById('oxHighlight');
+            const oxNote = document.getElementById('oxNote');
+            const tmSpecHoverReadout = document.getElementById('tmSpecHoverReadout');
+            const tmSpecCanvas = document.getElementById('tmSpectrumCanvas');
+            const sCtx = tmSpecCanvas.getContext('2d');
+
+            let activeOxMode = 'Tm3'; // 'Tm3' | 'Tm2' | 'Metal'
+            let tmHoverWl = 1990;
+
+            function setOxButtonStyles() {
+                btnOxTm3.className = activeOxMode === 'Tm3'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-teal-400 text-slate-950 shadow-tm-teal transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-teal-300 hover:text-white transition-all cursor-pointer';
+
+                btnOxTm2.className = activeOxMode === 'Tm2'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+
+                btnOxTmMetal.className = activeOxMode === 'Metal'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-violet-500 text-slate-950 shadow-tm-violet transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer';
+            }
+
+            btnOxTm3.addEventListener('click', () => {
+                activeOxMode = 'Tm3';
+                setOxButtonStyles();
+                oxBadgeText.textContent = 'Cấu hình 4f¹² • Trạng thái bền vững & phát xạ laser ~2,0 µm';
+                oxTitle.textContent = 'Ion Thulium(III) — Tm³⁺ (4f¹²)';
+                oxDesc.innerHTML = '<strong class="text-teal-300">Tm³⁺ (4f¹²)</strong> là trạng thái oxi hóa đặc trưng và bền nhất của Thulium trong hợp chất, tinh thể rắn và sợi quang. Khi được bơm quang học, ion Tm³⁺ phát xạ mạnh trong vùng <strong class="text-cyan-300">~1900–2050 nm (~2,0 µm)</strong>.';
+                oxHighlight.textContent = 'Ổn định cao • Phát xạ mạnh quanh ~1900–2050 nm (~2,0 µm)';
+                oxNote.textContent = 'Các chuyển dời nội 4f được bảo vệ bởi lớp vỏ ngoài nên tạo ra các dải phát xạ hồng ngoại trung ổn định.';
+                drawTmSpectrumChart();
+            });
+
+            btnOxTm2.addEventListener('click', () => {
+                activeOxMode = 'Tm2';
+                setOxButtonStyles();
+                oxBadgeText.textContent = 'Cấu hình 4f¹³ • Trạng thái oxi hóa +2 hiếm & có vạch đặc trưng';
+                oxTitle.textContent = 'Ion Thulium(II) — Tm²⁺ (4f¹³)';
+                oxDesc.innerHTML = '<strong class="text-amber-300">Tm²⁺ (4f¹³)</strong> là trạng thái oxi hóa thấp hiếm gặp và dễ bị oxi hóa về Tm³⁺, nhưng sở hữu phổ hấp thụ/phát xạ đặc thù gắn với cấu hình 4f¹³ và các mức chuyển dời năng lượng thấp hơn.';
+                oxHighlight.textContent = 'Hiếm gặp hơn Tm³⁺ • Phổ đặc trưng riêng biệt';
+                oxNote.textContent = 'Thường được khảo sát trong môi trường tinh thể hoặc chất nền được kiểm soát đặc biệt.';
+                drawTmSpectrumChart();
+            });
+
+            btnOxTmMetal.addEventListener('click', () => {
+                activeOxMode = 'Metal';
+                setOxButtonStyles();
+                oxBadgeText.textContent = 'Cấu hình [Xe] 4f¹³ 6s² • Kim loại bạc xám (~9,32 g/cm³)';
+                oxTitle.textContent = 'Kim Loại Thulium — Tm (4f¹³ 6s²)';
+                oxDesc.innerHTML = 'Kim loại Thulium có ánh bạc xám, khối lượng riêng <span class="font-mono text-cyan-300">~9,32 g/cm³</span>, nóng chảy ở <span class="font-mono text-amber-300">~1.545 °C</span> và sôi ở <span class="font-mono text-violet-300">~1.950 °C</span>. Trong thực tiễn, Thulium được dùng làm vật liệu pha tạp cho laser ~2,0 µm hoặc chiếu xạ tạo đồng vị phóng xạ <span class="font-mono text-teal-300">¹⁷⁰Tm</span>.';
+                oxHighlight.textContent = 'Đồng vị tự nhiên duy nhất ¹⁶⁹Tm (100%) • Tiền chất tạo ¹⁷⁰Tm';
+                oxNote.textContent = 'Ở dạng kim loại nguyên tố, phổ quang học thể hiện tính chất phổ liên tục của kim loại hơn là vạch phát xạ laser hẹp của Tm³⁺.';
+                drawTmSpectrumChart();
+            });
+
+            // Hàm tính cường độ phổ tương đối (0..1) trên dải 1870 - 2080 nm (trọng tâm ~1900–2050 nm / ~2,0 µm)
+            function getTmSpectralIntensity(wl) {
+                if (activeOxMode === 'Tm3') {
+                    const peak2000 = 0.96 * Math.exp(-Math.pow((wl - 2002) / 30, 2));
+                    const peak1940 = 0.64 * Math.exp(-Math.pow((wl - 1938) / 34, 2));
+                    return Math.min(1, 0.05 + peak2000 + peak1940);
+                } else if (activeOxMode === 'Tm2') {
+                    const p1 = 0.70 * Math.exp(-Math.pow((wl - 1915) / 20, 2));
+                    const p2 = 0.56 * Math.exp(-Math.pow((wl - 2035) / 24, 2));
+                    return Math.min(1, 0.08 + p1 + p2);
+                } else {
+                    return Math.min(1, 0.24 + 0.12 * Math.cos((wl - 1975) * 0.03));
+                }
+            }
+
+            function drawTmSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = tmSpecCanvas.getBoundingClientRect();
+                const width = rect.width || tmSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                tmSpecCanvas.width = width * dpr;
+                tmSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 38;
+                const padR = 16;
+                const padT = 18;
+                const padB = 28;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                const minWl = 1870;
+                const maxWl = 2080;
+                const spanWl = maxWl - minWl;
+
+                // Tô nổi bật vùng ~1900–2050 nm (~2,0 µm)
+                const zStartX = padL + ((1900 - minWl) / spanWl) * plotW;
+                const zEndX = padL + ((2050 - minWl) / spanWl) * plotW;
+                sCtx.fillStyle = 'rgba(20, 184, 166, 0.10)';
+                sCtx.fillRect(zStartX, padT, zEndX - zStartX, plotH);
+
+                // Trục bước sóng
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                [1870, 1900, 1950, 2000, 2050, 2080].forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    const isZoneEdge = wl === 1900 || wl === 2000 || wl === 2050;
+                    sCtx.fillStyle = wl === 2000 ? '#2dd4bf' : (isZoneEdge ? '#e2e8f0' : '#94a3b8');
+                    sCtx.fillText(wl === 2000 ? '2000 (~2,0µm)' : `${wl}`, x, padT + plotH + 17);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = isZoneEdge ? 'rgba(45, 212, 191, 0.25)' : 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                const strokeCol = activeOxMode === 'Tm3' ? '#2dd4bf' : (activeOxMode === 'Tm2' ? '#fbbf24' : '#a78bfa');
+                const fillCol = activeOxMode === 'Tm3'
+                    ? 'rgba(20, 184, 166, 0.24)'
+                    : (activeOxMode === 'Tm2' ? 'rgba(245, 158, 11, 0.20)' : 'rgba(139, 92, 246, 0.18)');
+
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getTmSpectralIntensity(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = fillCol;
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getTmSpectralIntensity(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 2.5;
+                sCtx.stroke();
+
+                // Điểm tương tác khi di chuột
+                const hx = padL + ((tmHoverWl - minWl) / spanWl) * plotW;
+                const intensity = getTmSpectralIntensity(tmHoverWl);
+                const hy = padT + plotH * (1 - intensity);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+                sCtx.fillStyle = strokeCol;
+                sCtx.fill();
+
+                const inLaserBand = tmHoverWl >= 1900 && tmHoverWl <= 2050 ? 'Trong vùng ~1900–2050 nm' : 'Ngoài vùng trọng tâm';
+                tmSpecHoverReadout.textContent =
+                    `${Math.round(tmHoverWl)} nm (${(tmHoverWl / 1000).toFixed(2).replace('.', ',')} µm) • Cường độ: ${Math.round(intensity * 100)}% • ${inLaserBand}`;
+            }
+
+            tmSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = tmSpecCanvas.getBoundingClientRect();
+                const padL = 38;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                const relX = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                tmHoverWl = 1870 + relX * 210;
+                drawTmSpectrumChart();
+            });
+
+            tmSpecCanvas.addEventListener('mouseleave', () => {
+                tmHoverWl = 1990;
+                drawTmSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawTmSpectrumChart);
+            drawTmSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM (CHẾ ĐỘ A: ¹⁷⁰Tm 128,6d | CHẾ ĐỘ B: LASER Tm³⁺ ~2,0 µm)
+            // =========================================================================
+            const btnLabModeA = document.getElementById('btnLabModeA');
+            const btnLabModeB = document.getElementById('btnLabModeB');
+            const modeAPanel = document.getElementById('modeAPanel');
+            const modeBPanel = document.getElementById('modeBPanel');
+            const tmLabNoteCard = document.getElementById('tmLabNoteCard');
+            const tmLabLeftBadge = document.getElementById('tmLabLeftBadge');
+            const tmLabRightBadge = document.getElementById('tmLabRightBadge');
+
+            const decayDaysSlider = document.getElementById('decayDaysSlider');
+            const decayDaysValue = document.getElementById('decayDaysValue');
+            const initActivitySlider = document.getElementById('initActivitySlider');
+            const initActivityValue = document.getElementById('initActivityValue');
+            const tm170RatioText = document.getElementById('tm170RatioText');
+            const tm170ActivityText = document.getElementById('tm170ActivityText');
+
+            const tmPumpSlider = document.getElementById('tmPumpSlider');
+            const tmPumpValue = document.getElementById('tmPumpValue');
+            const repRateSlider = document.getElementById('repRateSlider');
+            const repRateValue = document.getElementById('repRateValue');
+            const tmLaserOutText = document.getElementById('tmLaserOutText');
+            const tmWaterAbsText = document.getElementById('tmWaterAbsText');
+
+            const tmLabCanvas = document.getElementById('tmLabCanvas');
+            const lCtx = tmLabCanvas.getContext('2d');
+            const tmLabWrapper = document.getElementById('tm-lab-canvas-wrapper');
+
+            let currentTmLabMode = 'A'; // 'A' = ¹⁷⁰Tm decay & radiation, 'B' = Tm³⁺ ~2.0 µm laser & tissue water absorption
+            let elapsedDays = 64;     // T1/2 ≈ 128.6 ngày
+            let initActivityGbq = 200; // 20 .. 500 GBq
+            let tmPumpPct = 75;       // 0 .. 100%
+            let repRateKhz = 25;      // 5 .. 100 kHz
+
+            const HALF_LIFE_TM170 = 128.6;
+
+            function getTm170DecayStats() {
+                const remainFrac = Math.pow(0.5, elapsedDays / HALF_LIFE_TM170);
+                const decayedFrac = 1 - remainFrac;
+                const currentGbq = initActivityGbq * remainFrac;
+                return { remainFrac, decayedFrac, currentGbq };
+            }
+
+            function getTm3PlusLaserStats() {
+                const p = tmPumpPct / 100;
+                // Tần số lặp ảnh hưởng nhẹ tới năng lượng xung & hiệu quả phát xạ ổn định
+                const repFactor = 0.85 + 0.15 * Math.sin((repRateKhz / 100) * Math.PI * 0.75);
+                const emitFrac = Math.min(1, Math.max(0, (p - 0.10) / 0.90)) * repFactor;
+                // Bước sóng ~2,0 µm có hệ số hấp thụ nước cao -> độ xuyên thấu mô nông (~0,18 - 0,42 mm)
+                const penMm = Math.max(0.18, Math.min(0.45, 0.36 - (repRateKhz - 5) * 0.0012));
+                return { emitFrac, penMm };
+            }
+
+            function updateTmLabReadouts() {
+                decayDaysValue.textContent = `${Math.round(elapsedDays)} ngày`;
+                initActivityValue.textContent = `${initActivityGbq} GBq`;
+
+                const { remainFrac, decayedFrac, currentGbq } = getTm170DecayStats();
+                tm170RatioText.textContent = `${(remainFrac * 100).toFixed(1).replace('.', ',')}% / ${(decayedFrac * 100).toFixed(1).replace('.', ',')}%`;
+                tm170ActivityText.textContent = `${currentGbq.toFixed(1).replace('.', ',')} GBq (${(remainFrac * 100).toFixed(1).replace('.', ',')}%)`;
+
+                tmPumpValue.textContent = `${tmPumpPct}%`;
+                repRateValue.textContent = `${repRateKhz} kHz`;
+
+                const { emitFrac, penMm } = getTm3PlusLaserStats();
+                tmLaserOutText.textContent = `${Math.round(emitFrac * 100)}%`;
+                tmWaterAbsText.textContent = `Cao (~${penMm.toFixed(2).replace('.', ',')} mm)`;
+            }
+
+            btnLabModeA.addEventListener('click', () => {
+                currentTmLabMode = 'A';
+                btnLabModeA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-teal-400 text-slate-950 shadow-tm-teal transition-all cursor-pointer';
+                btnLabModeB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+                modeAPanel.classList.remove('hidden');
+                modeBPanel.classList.add('hidden');
+                tmLabNoteCard.innerHTML = '<strong class="text-teal-300">Phân rã &amp; nguồn ¹⁷⁰Tm (T½ ≈ 128,6 ngày):</strong> Đồng vị phóng xạ ¹⁷⁰Tm phân rã theo quy luật hàm mũ với chu kỳ bán rã khoảng 128,6 ngày, cung cấp nguồn bức xạ X/gamma nhỏ gọn cho kiểm tra công nghiệp di động và chụp ảnh bức xạ.';
+                tmLabLeftBadge.textContent = 'CHẾ ĐỘ A: PHÂN RÃ & NGUỒN ¹⁷⁰Tm (T½ ≈ 128,6 NGÀY)';
+                tmLabLeftBadge.className = 'text-teal-300';
+                tmLabRightBadge.textContent = 'TỈ LỆ PHÂN RÃ & BỨC XẠ';
+            });
+
+            btnLabModeB.addEventListener('click', () => {
+                currentTmLabMode = 'B';
+                btnLabModeB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 transition-all cursor-pointer';
+                btnLabModeA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-teal-300 hover:text-white transition-all cursor-pointer';
+                modeBPanel.classList.remove('hidden');
+                modeAPanel.classList.add('hidden');
+                tmLabNoteCard.innerHTML = '<strong class="text-cyan-300">Laser rắn/sợi pha Tm³⁺ (~2,0 µm):</strong> Bước sóng hồng ngoại trung quanh ~2,0 µm có mức hấp thụ nước trong mô sinh học cao, giúp cắt/bóc tách mô mềm gọn gàng và hạn chế lan truyền nhiệt sâu.';
+                tmLabLeftBadge.textContent = 'CHẾ ĐỘ B: LASER RẮN/SỢI PHA Tm³⁺ (~2,0 µm)';
+                tmLabLeftBadge.className = 'text-cyan-300';
+                tmLabRightBadge.textContent = 'CƯỜNG ĐỘ PHÁT XẠ & HẤP THỤ NƯỚC MÔ';
+            });
+
+            decayDaysSlider.addEventListener('input', (e) => {
+                elapsedDays = parseFloat(e.target.value);
+                updateTmLabReadouts();
+            });
+            initActivitySlider.addEventListener('input', (e) => {
+                initActivityGbq = parseInt(e.target.value, 10);
+                updateTmLabReadouts();
+            });
+            tmPumpSlider.addEventListener('input', (e) => {
+                tmPumpPct = parseInt(e.target.value, 10);
+                updateTmLabReadouts();
+            });
+            repRateSlider.addEventListener('input', (e) => {
+                repRateKhz = parseInt(e.target.value, 10);
+                updateTmLabReadouts();
+            });
+
+            function resizeTmLabCanvas() {
+                const rect = tmLabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                tmLabCanvas.width = rect.width * dpr;
+                tmLabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeTmLabCanvas);
+            resizeTmLabCanvas();
+
+            // Các hạt bức xạ phát ra từ nguồn ¹⁷⁰Tm
+            const emParticles = [];
+            for (let i = 0; i < 14; i++) {
+                emParticles.push({
+                    t: i / 14,
+                    lane: ((i % 5) - 2) * 0.16
+                });
+            }
+
+            function renderTmLab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = tmLabCanvas.width / dpr;
+                const height = tmLabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderTmLab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                if (currentTmLabMode === 'A') {
+                    // Mô phỏng tỉ lệ ¹⁷⁰Tm còn lại / đã phân rã & dòng bức xạ phát ra
+                    const { remainFrac, decayedFrac, currentGbq } = getTm170DecayStats();
+                    const padX = 24;
+                    const cy = height * 0.45;
+
+                    // Thanh tỉ lệ phân rã ở phía trên
+                    const barTop = 24;
+                    const barH = 24;
+                    const barW = width - padX * 2;
+
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, barTop, barW, barH, 8);
+                    lCtx.fill();
+
+                    const remW = Math.max(0, barW * remainFrac);
+                    lCtx.fillStyle = '#2dd4bf';
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, barTop, remW, barH, 8);
+                    lCtx.fill();
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#e2e8f0';
+                    lCtx.fillText(`¹⁷⁰Tm CÒN LẠI: ${(remainFrac * 100).toFixed(1)}% (${currentGbq.toFixed(1)} GBq)  •  ĐÃ PHÂN RÃ: ${(decayedFrac * 100).toFixed(1)}%`, padX, barTop + barH + 18);
+
+                    // Nguồn ¹⁷⁰Tm bên trái & chùm bức xạ lan tỏa sang phải
+                    const srcX = Math.max(54, width * 0.16);
+                    const rad = 16 + remainFrac * 14;
+
+                    const glow = lCtx.createRadialGradient(srcX, cy, 2, srcX, cy, rad * 2.5);
+                    glow.addColorStop(0, `rgba(45, 212, 191, ${0.15 + remainFrac * 0.5})`);
+                    glow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    lCtx.fillStyle = glow;
+                    lCtx.beginPath();
+                    lCtx.arc(srcX, cy, rad * 2.5, 0, Math.PI * 2);
+                    lCtx.fill();
+
+                    lCtx.beginPath();
+                    lCtx.arc(srcX, cy, rad * 0.65, 0, Math.PI * 2);
+                    lCtx.fillStyle = '#2dd4bf';
+                    lCtx.fill();
+
+                    emParticles.forEach(pt => {
+                        pt.t = (pt.t + 0.009) % 1;
+                        const px = srcX + pt.t * (width - srcX - 36);
+                        const py = cy + pt.lane * pt.t * (height * 0.42);
+                        const alpha = Math.max(0.08, remainFrac * (1 - pt.t * 0.55));
+
+                        lCtx.beginPath();
+                        lCtx.arc(px, py, 3.8, 0, Math.PI * 2);
+                        lCtx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
+                        lCtx.fill();
+                    });
+                } else {
+                    // Mô phỏng Laser Tm³⁺ (~2,0 µm) chiếu vào mô giàu nước (hấp thụ mạnh, xuyên nông)
+                    const { emitFrac, penMm } = getTm3PlusLaserStats();
+                    const cy = height * 0.48;
+                    const tipX = Math.max(85, width * 0.34);
+                    const tissueX = width * 0.45;
+                    const tissueW = Math.max(120, width * 0.43);
+                    const tissueH = Math.min(180, height * 0.56);
+                    const tissueY = cy - tissueH / 2;
+
+                    // Đầu phát sợi quang / tinh thể Tm³⁺
+                    lCtx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                    lCtx.strokeStyle = 'rgba(139, 92, 246, 0.5)';
+                    lCtx.lineWidth = 1.5;
+                    lCtx.beginPath();
+                    lCtx.roundRect(22, cy - 13, tipX - 22, 26, 8);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Khối mô sinh học chứa nước
+                    lCtx.fillStyle = 'rgba(13, 148, 136, 0.16)';
+                    lCtx.strokeStyle = 'rgba(45, 212, 191, 0.55)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(tissueX, tissueY, tissueW, tissueH, 16);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Vùng hấp thụ nước & xuyên thấu nông (~0,18 - 0,45 mm)
+                    const absDepthPx = Math.max(14, (penMm / 0.5) * (tissueW * 0.42));
+                    const pulse = 0.88 + 0.12 * Math.sin(timestamp * 0.01 * (repRateKhz / 25));
+
+                    const absGrad = lCtx.createLinearGradient(tissueX, 0, tissueX + absDepthPx, 0);
+                    absGrad.addColorStop(0, `rgba(34, 211, 238, ${0.15 + emitFrac * 0.6 * pulse})`);
+                    absGrad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+                    lCtx.fillStyle = absGrad;
+                    lCtx.beginPath();
+                    lCtx.roundRect(tissueX + 2, tissueY + 8, absDepthPx, tissueH - 16, 10);
+                    lCtx.fill();
+
+                    // Tia laser ~2,0 µm
+                    if (emitFrac > 0.02) {
+                        const beamH = 4 + emitFrac * 12;
+                        lCtx.fillStyle = `rgba(45, 212, 191, ${0.22 + emitFrac * 0.55})`;
+                        lCtx.beginPath();
+                        lCtx.moveTo(tipX, cy - beamH * 0.55);
+                        lCtx.lineTo(tissueX, cy - beamH);
+                        lCtx.lineTo(tissueX, cy + beamH);
+                        lCtx.lineTo(tipX, cy + beamH * 0.55);
+                        lCtx.closePath();
+                        lCtx.fill();
+                    }
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'center';
+                    lCtx.fillStyle = '#22d3ee';
+                    lCtx.fillText(`Tm³⁺ ~2,0 µm (${Math.round(emitFrac * 100)}%)`, (22 + tipX) / 2, cy - 22);
+                    lCtx.fillStyle = '#5eead4';
+                    lCtx.fillText(`MÔ GIÀU NƯỚC • XUYÊN SÂU ~${penMm.toFixed(2)} mm (${repRateKhz} kHz)`, tissueX + tissueW / 2, tissueY - 10);
+                }
+
+                requestAnimationFrame(renderTmLab);
+            }
+
+            updateTmLabReadouts();
+            requestAnimationFrame(renderTmLab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM NHANH 3 CÂU HỎI VỀ THULIUM
+            // =========================================================================
+            const tmQuizData = [
+                {
+                    question: '1. Nguyên tử Thulium (Z = 69) có cấu hình electron và đặc điểm phân lớp 4f như thế nào?',
+                    options: [
+                        '[Xe] 4f¹³ 6s² — phân lớp 4f có 13 electron (thiếu 1 electron để hoàn tất 4f¹⁴)',
+                        '[Xe] 4f¹⁴ 6s² — phân lớp 4f đã đủ 14 electron như Ytterbium',
+                        '[Ar] 3d⁸ 4s² — thuộc nhóm kim loại chuyển tiếp 3d'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Thulium có số hiệu nguyên tử 69, nguyên tử khối ~168,93 u, cấu hình [Xe] 4f¹³ 6s² (phân bố 2, 8, 18, 31, 8, 2) với 13 electron ở phân lớp 4f.'
+                },
+                {
+                    question: '2. Chu kỳ bán rã xấp xỉ của đồng vị phóng xạ ¹⁷⁰Tm được dùng làm nguồn bức xạ di động là bao nhiêu?',
+                    options: [
+                        'Khoảng 128,6 ngày',
+                        'Khoảng 5.730 năm',
+                        'Vài mili giây'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Đồng vị ¹⁷⁰Tm có chu kỳ bán rã khoảng 128,6 ngày, thuận tiện cho các nguồn tia X/gamma di động nhỏ gọn và kiểm tra không phá hủy (NDT).'
+                },
+                {
+                    question: '3. Thulium được phát hiện vào năm 1879 bởi Per Teodor Cleve tại Uppsala và đặt tên theo gì?',
+                    options: [
+                        'Vùng đất huyền thoại "Thule" ở cực Bắc',
+                        'Thành phố Uppsala, Thụy Điển',
+                        'Tên một khoáng vật có màu xanh lam'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Năm 1879 tại Uppsala, Per Teodor Cleve đã tìm ra Thulium và đặt tên theo "Thule" — vùng đất huyền thoại ở phương Bắc xa xôi.'
+                }
+            ];
+
+            const tmQuizContainer = document.getElementById('tmQuizContainer');
+            const tmQuizScore = document.getElementById('tmQuizScore');
+            const resetTmQuizBtn = document.getElementById('resetTmQuizBtn');
+            let tmQuizAnswers = [null, null, null];
+
+            function renderTmQuiz() {
+                tmQuizContainer.innerHTML = '';
+                let score = 0;
+                tmQuizAnswers.forEach((ans, idx) => {
+                    if (ans === tmQuizData[idx].correct) score++;
+                });
+                tmQuizScore.textContent = `${score} / ${tmQuizData.length}`;
+
+                tmQuizData.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = tmQuizAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-teal-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            tmQuizAnswers[qIdx] = oIdx;
+                            renderTmQuiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (tmQuizAnswers[qIdx] !== null) {
+                        const ok = tmQuizAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để chấm điểm trực tiếp và xem giải thích.';
+                    }
+                    card.appendChild(fb);
+
+                    tmQuizContainer.appendChild(card);
+                });
+            }
+
+            resetTmQuizBtn.addEventListener('click', () => {
+                tmQuizAnswers = [null, null, null];
+                renderTmQuiz();
+            });
+
+            renderTmQuiz();
+        });
+    </script>
+</body>
+</html>
